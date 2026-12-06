@@ -1,13 +1,1 @@
-const toggle=document.querySelector('.menu-toggle');
-const nav=document.querySelector('.nav');
-toggle?.addEventListener('click',()=>{
-  const open=nav.classList.toggle('open');
-  toggle.setAttribute('aria-expanded',String(open));
-  toggle.querySelector('.menu-symbol').textContent=open?'−':'+';
-});
-nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-  nav.classList.remove('open');
-  toggle?.setAttribute('aria-expanded','false');
-  const symbol=toggle?.querySelector('.menu-symbol');
-  if(symbol) symbol.textContent='+';
-}));
+const toggle=document.querySelector('.menu-toggle');const mobileNav=document.querySelector('.mobile-nav');toggle?.addEventListener('click',()=>{const open=mobileNav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.querySelector('span').textContent=open?'×':'＋'});mobileNav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobileNav.classList.remove('open');toggle?.setAttribute('aria-expanded','false');if(toggle?.querySelector('span'))toggle.querySelector('span').textContent='＋'}));window.addEventListener('load',()=>setTimeout(()=>document.querySelector('.loader')?.classList.add('done'),450));const revealTargets=document.querySelectorAll('.section-label,.philosophy-intro,.values article,.approach-head,.approach-image-wrap,.approach-grid article,.work-heading,.work-feature,.work-pair article,.services-head,.service-layout,.process-head,.process-list article,.studio-hero,.studio-tags,.contact h2,.contact-email');revealTargets.forEach(el=>el.classList.add('reveal'));if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});revealTargets.forEach(el=>observer.observe(el))}else revealTargets.forEach(el=>el.classList.add('visible'));
